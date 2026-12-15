@@ -6,7 +6,7 @@
   <p>
     <a href="https://www.linkedin.com/in/mr-nikhil-kushwah"><img src="https://img.shields.io/badge/LINKEDIN-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
     <a href="mailto:nikhilkushwah2k23@gmail.com"><img src="https://img.shields.io/badge/GMAIL-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail"/></a>
-    <a href="https://leetcode.com/u/jon_snow/"><img src="https://img.shields.io/badge/LEETCODE-370+-FFA116?style=for-the-badge&logo=leetcode&logoColor=black" alt="LeetCode"/></a>
+    <a href="https://leetcode.com/u/jon_snow/"><img src="https://img.shields.io/badge/LEETCODE-404+-FFA116?style=for-the-badge&logo=leetcode&logoColor=black" alt="LeetCode"/></a>
     <a href="https://codeforces.com/profile/Heisenberg_ww_1"><img src="https://img.shields.io/badge/CODEFORCES-Heisenberg__ww__1-1F8ACB?style=for-the-badge&logo=codeforces&logoColor=white" alt="Codeforces"/></a>
   </p>
 </div>
@@ -14,12 +14,12 @@
 <br/>
 
 ### 👤 About Me
-- 🎓 Pursuing a **Dual Degree (B.Tech + M.Tech in Chemical Engineering)** at **IIT Kharagpur ('28)**.
-- ⚙️ Focused on **Distributed Consensus, Low-Level Systems, Vector Search Engines, and AI Inference Infrastructure**.
-- 🌐 Active contributor to open-source infrastructure across **CNCF (Meshery)** and distributed database engines (**PingCAP TiDB**).
+- 🎓 Pursuing a **Dual Degree (B.Tech + M.Tech)** at **IIT Kharagpur ('28)**.
+- ⚙️ Focused on **Distributed Consensus, Storage & Low-Level Systems, Vector Search, and Backend/AI Infrastructure**.
+- 🌐 Active open-source contributor across **CNCF (Meshery / MeshKit)** and distributed SQL engines (**PingCAP TiDB**).
 - 🧠 Deep focus on **Core CS Fundamentals**: Operating Systems, Storage Engines, Network Protocols, and Concurrency Primitives.
-- 🏆 Solved **370+ algorithmic problems** across LeetCode and Codeforces ([`Heisenberg_ww_1`](https://codeforces.com/profile/Heisenberg_ww_1)), focusing on Dynamic Programming, Graphs, and Advanced Data Structures.
-- 🎯 Open to **Software Development Engineer (SDE) & Distributed Systems / Backend Internships**.
+- 🏆 Solved **404+ algorithmic problems** across LeetCode and Codeforces ([`Heisenberg_ww_1`](https://codeforces.com/profile/Heisenberg_ww_1)), focusing on Graphs, Dynamic Programming, and Data Structures.
+- 🎯 Open to **15–20 hr/wk remote technical contracts** and **SDE / Distributed Systems / Backend Internships (Summer '27)**.
 
 ---
 
@@ -31,7 +31,7 @@
   </a>
 </p>
 
-*Specialized Core:* Raft Consensus (Leader Election, Fast Recovery, SMR, ReadIndex, Snapshots), Zero-Allocation Systems, Lock-Free Concurrency, Edge-Triggered epoll, Vector Similarity & Cache Alignment, POSIX Sockets & Backpressure, Server-Sent Events (SSE), Optimistic Concurrency Control (OCC), Write-Ahead Logging (WAL), and Redis Pub/Sub.
+*Specialized Core:* Raft Consensus (Leader Election, Fast Recovery, SMR, ReadIndex, InstallSnapshot), Zero-Allocation Systems, Lock-Free Concurrency, Edge-Triggered epoll, Vector Similarity & Cache Alignment, POSIX Sockets & Backpressure, Server-Sent Events (SSE), Optimistic Concurrency Control (OCC), Write-Ahead Logging (WAL), Transactional Outbox, and Redis Streams/Pub/Sub.
 
 ---
 
@@ -49,11 +49,11 @@
 
 ### 🚀 Featured Systems Projects
 
-<table style="border-collapse: collapse; border: none;">
+<table>
   <tr>
-    <td width="50%" style="border: 1px solid #30363d; border-radius: 8px; padding: 16px; background-color: #0d1117;" valign="top">
-      <h4>⚡ <a href="https://github.com/paranik-jpg/raft-in-go" style="text-decoration: none;">Raft in Go: Distributed Consensus Engine</a></h4>
-      <p style="color: #8b949e; font-size: 13px;">Production-grade Raft consensus engine and linearizable replicated Key-Value store in Go from scratch.</p>
+    <td width="50%" valign="top">
+      <h4>⚡ <a href="https://github.com/paranik-jpg/raft-in-go">Raft in Go: Distributed Consensus Engine</a></h4>
+      <p>Production-grade Raft consensus engine and linearizable replicated Key-Value store in Go from scratch.</p>
       <ul>
         <li>Enforced all 5 core safety invariants (§5.4.3) with <b>fast recovery log backtracking</b> (<code>O(terms)</code>) and safe truncation splicing.</li>
         <li>Implemented <b>linearizable ReadIndex (§8)</b> and memory-safe <b>log compaction snapshots with InstallSnapshot (§7)</b>.</li>
@@ -65,26 +65,27 @@
         <img src="https://img.shields.io/badge/Jepsen%20Chaos-7928CA?style=flat-square"/>
         <img src="https://img.shields.io/badge/Race--Detector%20Clean-4E9A06?style=flat-square"/>
       </p>
-   <td width="50%" style="border: 1px solid #30363d; border-radius: 8px; padding: 16px; background-color: #0d1117;" valign="top">
-  <h4>⚡ <a href="https://github.com/paranik-jpg/telemetryd" style="text-decoration: none;">telemetryd: Zero-Allocation Linux Telemetry Daemon</a></h4>
-  <p style="color: #8b949e; font-size: 13px;">Zero-allocation Linux host telemetry daemon in C++17 serving Prometheus OpenMetrics over edge-triggered epoll.</p>
-  <ul>
-    <li>Direct <code>/proc</code> kernel parsing via persistent descriptors, cache-aligned scratch buffers (<code>alignas(64)</code>), and <code>std::from_chars</code> (0 heap churn).</li>
-    <li>Lock-free <b>double-buffered state machine (acquire-release)</b> providing wait-free, tear-free reads under 100 Hz sampling.</li>
-    <li>Embedded dual-stack HTTP/1.1 server with <b>edge-triggered epoll</b>, <code>TCP_NODELAY</code>, and Slowloris eviction serving <b>3,200+ req/s (160 µs p50)</b> with 0 descriptor/memory leaks.</li>
-  </ul>
-  <p>
-    <img src="https://img.shields.io/badge/C%2B%2B17-00599C?style=flat-square&logo=c%2B%2B&logoColor=white"/>
-    <img src="https://img.shields.io/badge/Zero--Allocation-4E9A06?style=flat-square"/>
-    <img src="https://img.shields.io/badge/epoll%20%2F%20POSIX-333333?style=flat-square"/>
-    <img src="https://img.shields.io/badge/OpenMetrics-E6522C?style=flat-square&logo=prometheus&logoColor=white"/>
-  </p>
-</td>
+    </td>
+    <td width="50%" valign="top">
+      <h4>⚡ <a href="https://github.com/paranik-jpg/telemetryd">telemetryd: Zero-Allocation Linux Telemetry Daemon</a></h4>
+      <p>Zero-allocation Linux host telemetry daemon in C++17 serving Prometheus OpenMetrics over edge-triggered epoll.</p>
+      <ul>
+        <li>Direct <code>/proc</code> kernel parsing via persistent descriptors, cache-aligned scratch buffers (<code>alignas(64)</code>), and <code>std::from_chars</code> (0 heap churn).</li>
+        <li>Lock-free <b>double-buffered state machine (acquire-release)</b> providing wait-free, tear-free reads under 100 Hz sampling.</li>
+        <li>Embedded dual-stack HTTP/1.1 server with <b>edge-triggered epoll</b>, <code>TCP_NODELAY</code>, and Slowloris eviction serving <b>3,200+ req/s (160 µs p50)</b> with 0 descriptor/memory leaks.</li>
+      </ul>
+      <p>
+        <img src="https://img.shields.io/badge/C%2B%2B17-00599C?style=flat-square&logo=c%2B%2B&logoColor=white"/>
+        <img src="https://img.shields.io/badge/Zero--Allocation-4E9A06?style=flat-square"/>
+        <img src="https://img.shields.io/badge/epoll%20%2F%20POSIX-333333?style=flat-square"/>
+        <img src="https://img.shields.io/badge/OpenMetrics-E6522C?style=flat-square&logo=prometheus&logoColor=white"/>
+      </p>
+    </td>
   </tr>
   <tr>
-    <td width="50%" style="border: 1px solid #30363d; border-radius: 8px; padding: 16px; background-color: #0d1117;" valign="top">
-      <h4>🛡️ <a href="https://github.com/paranik-jpg/streaming_reverse_proxy" style="text-decoration: none;">Aegis: Streaming Proxy & Agentic Runtime</a></h4>
-      <p style="color: #8b949e; font-size: 13px;">High-performance, backpressure-aware SSE reverse proxy and resilient tool-execution runtime for LLMs.</p>
+    <td width="50%" valign="top">
+      <h4>🛡️ <a href="https://github.com/paranik-jpg/streaming_reverse_proxy">Aegis: Streaming Proxy & Agentic Runtime</a></h4>
+      <p>High-performance, backpressure-aware SSE reverse proxy and resilient tool-execution runtime for LLMs.</p>
       <ul>
         <li>Engineered low-latency <b>Server-Sent Events (SSE)</b> reverse proxy with bounded token ring buffers (cap: 2) and slow-consumer eviction (1.5s threshold).</li>
         <li>Propagated <code>context.Context</code> cancellation to immediately abort upstream GPU compute upon client disconnect.</li>
@@ -97,9 +98,9 @@
         <img src="https://img.shields.io/badge/JSON%20Schema-009688?style=flat-square"/>
       </p>
     </td>
-    <td width="50%" style="border: 1px solid #30363d; border-radius: 8px; padding: 16px; background-color: #0d1117;" valign="top">
-      <h4>👾 <a href="https://github.com/paranik-jpg/mini_DB" style="text-decoration: none;">MiniDB: Transactional Key-Value Store</a></h4>
-      <p style="color: #8b949e; font-size: 13px;">An ACID-compliant, in-memory transactional storage engine designed from scratch in modern C++17.</p>
+    <td width="50%" valign="top">
+      <h4>👾 <a href="https://github.com/paranik-jpg/mini_DB">MiniDB: Transactional Key-Value Store</a></h4>
+      <p>An ACID-compliant, in-memory transactional storage engine designed from scratch in modern C++17.</p>
       <ul>
         <li>Engineered <b>Optimistic Concurrency Control (OCC)</b> with local redo/undo buffering, read-your-own-writes isolation, and commit validation.</li>
         <li>Implemented <b>nested transaction savepoints</b> with hierarchical parent merging and isolated rollbacks.</li>
@@ -114,24 +115,24 @@
     </td>
   </tr>
   <tr>
-    <td width="50%" style="border: 1px solid #30363d; border-radius: 8px; padding: 16px; background-color: #0d1117;" valign="top">
-      <h4>🌐 <a href="https://github.com/paranik-jpg/distributed-event-hub" style="text-decoration: none;">Distributed Event Hub</a></h4>
-      <p style="color: #8b949e; font-size: 13px;">High-throughput, distributed real-time event pipeline orchestrated via Docker Compose.</p>
+    <td width="50%" valign="top">
+      <h4>🌐 <a href="https://github.com/paranik-jpg/distributed-event-hub">Distributed Event Hub</a></h4>
+      <p>High-throughput, distributed real-time event pipeline with ACID ledgering and transactional outbox.</p>
       <ul>
-        <li>Full-duplex WebSocket streaming with dual read/write pumps, slow-client drops, and a distributed <b>Redis Pub/Sub</b> backplane.</li>
-        <li>Distributed <b>fixed-window rate limiter</b> via atomic Redis Lua scripting with reverse-proxy <code>X-Forwarded-For</code> traversal.</li>
-        <li>Cache-aside architecture with <b>randomized TTL jitter</b> to mitigate backend cache stampedes.</li>
+        <li>Built an <b>ACID double-entry ledger</b> with deadlock-ordered row locks (<code>LEAST/GREATEST</code>) and <b>Transactional Outbox</b> (<code>FOR UPDATE SKIP LOCKED</code>).</li>
+        <li>Partitioned <b>Redis Streams</b> via 64-bit <code>xxhash</code> with <code>XAUTOCLAIM</code> consumer failover, DLQ isolation, and Prometheus metrics.</li>
+        <li>Added dual-pump WebSocket fan-out, Redis Lua rate limiting, and cache-aside jitter orchestrated via Docker Compose.</li>
       </ul>
       <p>
         <img src="https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white"/>
+        <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white"/>
         <img src="https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white"/>
-        <img src="https://img.shields.io/badge/WebSockets-010101?style=flat-square&logo=socketdotio&logoColor=white"/>
         <img src="https://img.shields.io/badge/Docker_Compose-2496ED?style=flat-square&logo=docker&logoColor=white"/>
       </p>
     </td>
-    <td width="50%" style="border: 1px solid #30363d; border-radius: 8px; padding: 16px; background-color: #0d1117;" valign="top">
-      <h4>🤖 <a href="https://github.com/paranik-jpg/proxy_server" style="text-decoration: none;">Multi-threaded HTTP Proxy Server</a></h4>
-      <p style="color: #8b949e; font-size: 13px;">A hardened forward HTTP proxy engine built from scratch in C++17 using raw Linux POSIX system calls.</p>
+    <td width="50%" valign="top">
+      <h4>🤖 <a href="https://github.com/paranik-jpg/proxy_server">Multi-threaded HTTP Proxy Server</a></h4>
+      <p>A hardened forward HTTP proxy engine built from scratch in C++17 using raw Linux POSIX system calls.</p>
       <ul>
         <li>Architected a bounded producer-consumer <b>Thread Pool</b> with 100ms timed backpressure rejection and failure-domain task isolation.</li>
         <li>Hardened network transmission: atomic <code>sendAll()</code> with <code>MSG_NOSIGNAL</code> (anti-SIGPIPE crash defense) and <code>EINTR</code> syscall recovery.</li>
@@ -158,7 +159,7 @@
 
 ### 🎬 Beyond the Terminal
 - 🎞️ Breaking down technical cinematography, shot composition, and visual storytelling on Instagram ([@what_nik_watches](https://instagram.com/what_nik_watches)).
-- ✂️ Editing lyrical music videos and visual sequences using Shotcut and Clipchamp.
+- ✂️ Editing lyrical music videos and visual sequences using Clipchamp.
 - ♟️ Playing competitive chess (TSG Chess Club) and optimizing tactical endgames.
 
 <br/>
